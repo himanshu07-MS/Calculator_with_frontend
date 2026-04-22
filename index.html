@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator with AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <style>
+        /* Custom styles if needed */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen flex flex-col items-center justify-center p-4 transition-colors duration-300">
+    <div class="w-full max-w-md bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+        <!-- Header with Hamburger and Dark Mode Toggle -->
+        <div class="flex justify-between items-center mb-4">
+            <button id="hamburger" class="text-2xl p-2 focus:outline-none">
+                ☰
+            </button>
+            <h1 class="text-xl font-bold">AI Calculator</h1>
+            <button id="darkToggle" class="text-2xl p-2 focus:outline-none">
+                🌙
+            </button>
+            <button 
+  onclick="window.location.href='login.html'" 
+  class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-md font-medium transition">
+  Login / Registration
+</button>
+
+
+        </div>
+        <!-- Display Area -->
+        <div class="mb-6 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg text-right">
+            <div id="display" class="text-3xl font-mono">0</div>
+            <div id="historyDisplay" class="text-sm text-gray-500 dark:text-gray-400 mt-1">Ready</div>
+            <p id="voice-feedback" class="text-sm mt-2 text-green-500 min-h-[20px]"></p>
+            <!--<p id="voice-feedback" class="text-sm mt-2 text-green-500 min-h-[20px]"></p>-->
+            <!-- Voice Wave Animation -->
+<div id="voice-wave" class="flex justify-center items-center mt-2 space-x-1 hidden">
+  <div class="wave-bar bg-green-500 w-1 h-3 rounded-full animate-pulse"></div>
+  <div class="wave-bar bg-green-500 w-1 h-5 rounded-full animate-pulse delay-100"></div>
+  <div class="wave-bar bg-green-500 w-1 h-4 rounded-full animate-pulse delay-200"></div>
+  <div class="wave-bar bg-green-500 w-1 h-6 rounded-full animate-pulse delay-300"></div>
+  <div class="wave-bar bg-green-500 w-1 h-3 rounded-full animate-pulse delay-400"></div>
+</div>
+
+<style>
+  @keyframes wave {
+    0%, 100% { height: 5px; }
+    50% { height: 25px; }
+  }
+  .wave-bar {
+    animation: wave 1s ease-in-out infinite;
+  }
+  .delay-100 { animation-delay: 0.1s; }
+  .delay-200 { animation-delay: 0.2s; }
+  .delay-300 { animation-delay: 0.3s; }
+  .delay-400 { animation-delay: 0.4s; }
+</style>
+
+
+        </div>
+        <!-- Calculator Buttons Grid -->
+        <div class="grid grid-cols-4 gap-2 mb-4">
+            <button class="btn bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 p-4 rounded text-lg">C</button>
+            <button class="btn bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 p-4 rounded text-lg">⌫</button>
+            <button class="btn bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 p-4 rounded text-lg">/</button>
+            <button class="btn bg-orange-500 hover:bg-orange-600 p-4 rounded text-lg text-white">*</button>
+            <button class="btn bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 p-4 rounded text-lg">7</button>
+            <button class="btn bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 p-4 rounded text-lg">8</button>
+            <button class="btn bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 p-4 rounded text-lg">9</button>
+            <button class="btn bg-orange-500 hover:bg-orange-600 p-4 rounded text-lg text-white">-</button>
+            <button class="btn bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 p-4 rounded text-lg">4</button>
+            <button class="btn bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 p-4 rounded text-lg">5</button>
+            <button class="btn bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 p-4 rounded text-lg">6</button>
+            <button class="btn bg-orange-500 hover:bg-orange-600 p-4 rounded text-lg text-white">+</button>
+            <button class="btn bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 p-4 rounded text-lg">1</button>
+            <button class="btn bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 p-4 rounded text-lg">2</button>
+            <button class="btn bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 p-4 rounded text-lg">3</button>
+            <button class="btn bg-blue-500 hover:bg-blue-600 p-4 rounded text-lg text-white row-span-2">=</button>
+            <button class="btn bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 p-4 rounded text-lg">0</button>
+            <button class="btn bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 p-4 rounded text-lg">.</button>
+        </div>
+        <!-- Mic Button for Voice Input -->
+        <div class="flex justify-center">
+            <button id="micBtn" class="bg-red-500 hover:bg-red-600 text-white p-4 rounded-full text-2xl w-16 h-16 flex items-center justify-center focus:outline-none">
+                🎤
+            </button>
+        </div>
+    </div>
+    <!-- Sidebar Menu (Hamburger) -->
+    <div id="sidebar" class="fixed top-0 right-0 h-full w-64 bg-white dark:bg-gray-800 shadow-lg transform translate-x-full transition-transform duration-300 z-50 p-6">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-bold">Menu</h2>
+            <button id="closeMenu" class="text-2xl">×</button>
+        </div>
+        <div class="space-y-4">
+            <h3 class="font-semibold">History</h3>
+            <ul id="historyList" class="space-y-2 max-h-64 overflow-y-auto"></ul>
+            <button id="clearHistory" class="w-full bg-red-500 hover:bg-red-600 text-white p-2 rounded">Clear History</button>
+        </div>
+        <div class="mt-6 pt-6 border-t">
+            <h3 class="font-semibold">Settings</h3>
+            <button id="darkToggleMenu" class="w-full text-left p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded">Night Mode</button>
+        </div>
+    </div>
+    <!-- Overlay for Menu -->
+    <div id="overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+    <script src="script.js"></script>
+</body>
+</html>
